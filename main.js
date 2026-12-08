@@ -2,6 +2,7 @@
 const addtask = document.getElementById("addtask");
 const container = document.getElementById("container");
 const clearall = document.getElementById("clearall");
+const backgroundbutton = document.getElementById("backgroundbutton")
 
 let newX = 0, newY = 0, startX = 0, startY = 0;
 let currentcard = null;
@@ -10,7 +11,6 @@ let currentcard = null;
 ///
 
 addtask.addEventListener("click", function() {
-
     const box = document.createElement('div');
     box.classList.add('taskcard');
     box.style.left = '50px';
@@ -62,7 +62,6 @@ function saveTasks() {
 const savedTasks = JSON.parse(localStorage.getItem("tasks")) 
 
 savedTasks.forEach(task => {
-
     const box = document.createElement('div');
     box.classList.add('taskcard');
     box.style.left = task.x;
@@ -97,7 +96,6 @@ savedTasks.forEach(task => {
 
 
 function mouseDown(e) {
-
     currentcard = e.currentTarget;
 
     startX = e.clientX;
@@ -105,7 +103,6 @@ function mouseDown(e) {
 
     document.addEventListener('mousemove', mouseMove);
     document.addEventListener('mouseup', mouseUp);
-
 }
 
 
@@ -134,4 +131,17 @@ clearall.addEventListener("click", function() {
         card.remove();
     });
     localStorage.removeItem("tasks");
+});
+
+let backgroundtf = false
+
+backgroundbutton.addEventListener("click", function() {
+    if (backgroundtf){
+        container.style.backgroundImage = "none";
+        backgroundtf = false
+    }
+    else{
+        container.style.backgroundImage = "url(assets/8ff88c6f7b89682e7754fb64923618cc.jpg)";
+        backgroundtf=true
+    }
 });
