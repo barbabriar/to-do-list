@@ -6,7 +6,6 @@ const clearall = document.getElementById("clearall");
 let newX = 0, newY = 0, startX = 0, startY = 0;
 let currentcard = null;
 
-let cardwidth = 
  
 
 ///
@@ -15,9 +14,6 @@ addtask.addEventListener("click", function() {
 
     const box = document.createElement('div');
     box.classList.add('taskcard');
-    box.style.width = '200px';
-    box.style.height = '100px';
-    box.style.position = 'absolute';
     box.style.left = '50px';
     box.style.top = '50px';
     container.append(box);
@@ -26,7 +22,7 @@ addtask.addEventListener("click", function() {
 
     const textarea = document.createElement("textarea");
     textarea.classList.add('tasktext');
-    textarea.placeholder = "Type something...";
+    textarea.placeholder = "what to do...";
     textarea.name = "note";
     box.appendChild(textarea);
 
@@ -52,10 +48,13 @@ function saveTasks() {
         savedTasks.push({
             x: card.style.left,
             y: card.style.top,
-            text: textvalue
+            text: textvalue,
+            width: card.offsetWidth + 'px',
+            height: card.offsetHeight + 'px',
         });
     });
     localStorage.setItem("tasks", JSON.stringify(savedTasks));
+    
 }
 
 
@@ -65,9 +64,8 @@ savedTasks.forEach(task => {
 
     const box = document.createElement('div');
     box.classList.add('taskcard');
-    box.style.width = '200px';
-    box.style.height = '100px';
-    box.style.position = 'absolute';
+
+
     box.style.left = task.x;
     box.style.top = task.y;
     container.append(box);
@@ -77,10 +75,13 @@ savedTasks.forEach(task => {
 
     const textarea = document.createElement("textarea");
     textarea.classList.add('tasktext');
-    textarea.placeholder = "Type something...";
-    textarea.name = "note";
+    textarea.style.width = 'auto' ;
+    textarea.style.height = task.height;
+
+    textarea.placeholder = "what to do...";
     textarea.value = task.text;
     box.appendChild(textarea);
+
 
 
 
