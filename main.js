@@ -7,7 +7,6 @@ let newX = 0, newY = 0, startX = 0, startY = 0;
 let currentcard = null;
 
  
-
 ///
 
 addtask.addEventListener("click", function() {
@@ -45,12 +44,14 @@ function saveTasks() {
     let savedTasks = [];
     tasks.forEach(card => {
         const textvalue = card.querySelector('.tasktext').value;
+        const textareawh = card.querySelector('.tasktext');
+
         savedTasks.push({
             x: card.style.left,
             y: card.style.top,
             text: textvalue,
-            width: card.offsetWidth + 'px',
-            height: card.offsetHeight + 'px',
+            width: textareawh.offsetWidth + 'px',
+            height: textareawh.offsetHeight + 'px',
         });
     });
     localStorage.setItem("tasks", JSON.stringify(savedTasks));
@@ -64,8 +65,6 @@ savedTasks.forEach(task => {
 
     const box = document.createElement('div');
     box.classList.add('taskcard');
-
-
     box.style.left = task.x;
     box.style.top = task.y;
     container.append(box);
@@ -75,15 +74,12 @@ savedTasks.forEach(task => {
 
     const textarea = document.createElement("textarea");
     textarea.classList.add('tasktext');
-    textarea.style.width = 'auto' ;
+    textarea.style.width = task.width ;
     textarea.style.height = task.height;
 
     textarea.placeholder = "what to do...";
     textarea.value = task.text;
     box.appendChild(textarea);
-
-
-
 
     const deletebutton = document.createElement("button");
     deletebutton.classList.add('deletetask');
